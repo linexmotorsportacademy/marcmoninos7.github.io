@@ -1,1 +1,377 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marc Moñinos | MM7 Racing</title><link rel="icon" href="media/logo.jpeg"><style>*{box-sizing:border-box}body{margin:0;background:#090a0d;color:#fff;font:17px/1.6 system-ui,sans-serif}a{color:inherit}header{display:flex;align-items:center;justify-content:space-between;padding:12px 5%;background:#090a0d;gap:15px;flex-wrap:wrap}header img{width:64px;border-radius:8px}nav{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}nav a{text-decoration:none}h1,h2{font-style:italic;text-transform:uppercase;line-height:1.05;margin:0 0 24px}h1{font-size:clamp(54px,10vw,140px);letter-spacing:-.06em}h2{font-size:clamp(32px,5vw,64px)}.hero{min-height:75vh;display:flex;align-items:center;padding:8%;background-position:center;background-size:cover}.hero div{max-width:780px}.yellow{color:#ffe500}.blue{color:#168cff}.btn{display:inline-block;background:#ffe500;color:#111;padding:12px 20px;font-weight:800;text-decoration:none;margin:8px 8px 8px 0}section{padding:70px 7%;border-top:1px solid #242b35}.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.split img{width:100%;max-height:540px;object-fit:cover}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.gallery img,.gallery video{width:100%;height:280px;object-fit:cover}.line{padding:16px;border-bottom:1px solid #303846}.line b{color:#ffe500;margin-right:20px}blockquote{font-size:clamp(23px,4vw,44px);white-space:pre-line;font-style:italic;margin:0;color:#ffe500}footer{padding:30px 7%;background:#111827}p{white-space:pre-line;max-width:800px}@media(max-width:650px){.split{grid-template-columns:1fr}.hero{min-height:65vh}}</style><header><img id="logo" alt="Logo MM7"><nav><a href="#marc">Marc</a><a href="#valores">Filosofía</a><a href="#palmares">Palmarés</a><a href="#galeria">Multimedia</a><a href="#contacto">Contacto</a></nav><strong class="yellow">#7</strong></header><main><div class="hero" id="hero"><div><strong class="yellow" id="subtitle"></strong><h1 id="name"></h1><h2 class="blue" id="headline"></h2><a class="btn" href="#2027">ROAD TO 2027</a></div></div><section id="marc" class="split"><div><h2>Sobre <span class="blue">Marc</span></h2><p id="intro"></p><p id="strengths"></p></div><img id="portrait" alt="Marc Moñinos"></section><section id="valores"><h2>El pato <span class="blue">y el 7</span></h2><blockquote id="values"></blockquote></section><section id="palmares"><h2>Trayectoria <span class="blue">deportiva</span></h2><div id="results"></div></section><section id="2027"><h2>Road to <span class="yellow">2027</span></h2><p id="goal"></p><a class="btn" id="dossier">Dosier deportivo</a></section><section id="galeria"><h2>Multimedia</h2><div class="gallery" id="gallery"></div><div class="gallery" id="videos"></div></section><section id="updates" hidden><h2>Noticias y calendario</h2><p id="news"></p><p id="calendar"></p></section><section id="contacto"><h2>Patrocinadores <span class="blue">y contacto</span></h2><p>Forma parte del próximo capítulo de MM7.</p><p id="partners"></p><a class="btn" id="sponsor">Propuesta de patrocinio</a><a class="btn" id="email">Correo</a><a class="btn" id="instagram">Instagram</a></section></main><footer>MM7 · Marc Moñinos</footer><script>function render(d){for(const k of ['name','subtitle','headline','intro','strengths','values','goal','news','calendar','partners'])document.getElementById(k).textContent=d[k]||'';for(const k of ['logo','portrait'])document.getElementById(k).src=d[k];document.getElementById('hero').style.backgroundImage=`linear-gradient(90deg,#090a0de8,#090a0d20),url('${d.hero}')`;document.getElementById('results').replaceChildren(...d.results.split('\n').map(s=>{let e=document.createElement('div');e.className='line';e.textContent=s;return e}));for(const k of ['gallery','videos'])document.getElementById(k).replaceChildren(...d[k].map(s=>{let e=document.createElement(k==='videos'?'video':'img');e.src=s;if(k==='videos'){e.controls=true;e.preload='none'}else{e.loading='lazy';e.alt='Marc Moñinos'}return e}));for(const k of ['dossier','sponsor'])document.getElementById(k).href=d[k];document.getElementById('email').href='mailto:'+d.email;document.getElementById('instagram').href='https://instagram.com/'+d.instagram;document.getElementById('updates').hidden=!(d.news||d.calendar)}fetch('content.json').then(r=>r.json()).then(render).catch(()=>document.body.append('No se pudo cargar content.json.'));</script></html>
+{<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Marc Moñinos Esteve | Piloto de motociclismo | MM7 Racing</title>
+
+<meta name="description" content="Web oficial de Marc Moñinos Esteve, piloto de motociclismo, tres veces campeón de España y campeón MIR Racing Cup Promo 3 2026.">
+
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://marcmoninos7.github.io/">
+<link rel="icon" href="media/logo.jpeg">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:#090a0d;
+  color:#fff;
+  font:17px/1.6 system-ui,sans-serif
+}
+
+a{color:inherit}
+
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 5%;
+  background:#090a0d;
+  gap:15px;
+  flex-wrap:wrap
+}
+
+header img{
+  width:64px;
+  border-radius:8px
+}
+
+nav{
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+  font-size:13px
+}
+
+nav a{text-decoration:none}
+
+h1,h2{
+  font-style:italic;
+  text-transform:uppercase;
+  line-height:1.05;
+  margin:0 0 24px
+}
+
+h1{
+  font-size:clamp(54px,10vw,140px);
+  letter-spacing:-.06em
+}
+
+h2{font-size:clamp(32px,5vw,64px)}
+
+.hero{
+  min-height:75vh;
+  display:flex;
+  align-items:center;
+  padding:8%;
+  background-position:center;
+  background-size:cover
+}
+
+.hero div{max-width:780px}
+
+.yellow{color:#ffe500}
+.blue{color:#168cff}
+
+.btn{
+  display:inline-block;
+  background:#ffe500;
+  color:#111;
+  padding:12px 20px;
+  font-weight:800;
+  text-decoration:none;
+  margin:8px 8px 8px 0;
+  cursor:pointer
+}
+
+.btn:hover{background:#fff}
+
+section{
+  padding:70px 7%;
+  border-top:1px solid #242b35
+}
+
+.split{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  align-items:center
+}
+
+.split img{
+  width:100%;
+  max-height:540px;
+  object-fit:cover
+}
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:12px
+}
+
+.gallery img,.gallery video{
+  width:100%;
+  height:280px;
+  object-fit:cover
+}
+
+.line{
+  padding:16px;
+  border-bottom:1px solid #303846
+}
+
+.line b{
+  color:#ffe500;
+  margin-right:20px
+}
+
+blockquote{
+  font-size:clamp(23px,4vw,44px);
+  white-space:pre-line;
+  font-style:italic;
+  margin:0;
+  color:#ffe500
+}
+
+footer{
+  padding:30px 7%;
+  background:#111827
+}
+
+p{
+  white-space:pre-line;
+  max-width:800px
+}
+
+@media(max-width:650px){
+  .split{grid-template-columns:1fr}
+  .hero{min-height:65vh}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img id="logo" src="media/logo.jpeg" alt="Logo MM7 Racing">
+
+  <nav>
+    <a href="#marc">Marc</a>
+    <a href="#valores">Filosofía</a>
+    <a href="#palmares">Palmarés</a>
+    <a href="#galeria">Multimedia</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <strong class="yellow">#7</strong>
+</header>
+
+<main>
+
+  <div class="hero" id="hero">
+    <div>
+      <strong class="yellow" id="subtitle">MM7 RACING · DORSAL #7</strong>
+      <h1 id="name">Marc Moñinos</h1>
+      <h2 class="blue" id="headline">Campeón Promo 3 · 2026</h2>
+      <a class="btn" href="#2027">ROAD TO 2027</a>
+    </div>
+  </div>
+
+  <section id="marc" class="split">
+    <div>
+      <h2>Sobre <span class="blue">Marc</span></h2>
+      <p id="intro"></p>
+      <p id="strengths"></p>
+    </div>
+
+    <img id="portrait" alt="Marc Moñinos Esteve">
+  </section>
+
+  <section id="valores">
+    <h2>El pato <span class="blue">y el 7</span></h2>
+    <blockquote id="values"></blockquote>
+  </section>
+
+  <section id="palmares">
+    <h2>Trayectoria <span class="blue">deportiva</span></h2>
+    <div id="results"></div>
+  </section>
+
+  <section id="2027">
+    <h2>Road to <span class="yellow">2027</span></h2>
+
+    <p id="goal"></p>
+
+    <a class="btn"
+       id="dossier"
+       href="./dossier.pdf"
+       target="_blank"
+       rel="noopener">
+       Dosier deportivo
+    </a>
+  </section>
+
+  <section id="galeria">
+    <h2>Multimedia</h2>
+    <div class="gallery" id="gallery"></div>
+    <div class="gallery" id="videos"></div>
+  </section>
+
+  <section id="updates" hidden>
+    <h2>Noticias y calendario</h2>
+    <p id="news"></p>
+    <p id="calendar"></p>
+  </section>
+
+  <section id="contacto">
+    <h2>Patrocinadores <span class="blue">y contacto</span></h2>
+
+    <p>Forma parte del próximo capítulo de MM7.</p>
+    <p id="partners"></p>
+
+    <a class="btn"
+       id="sponsor"
+       href="./patrocinio.pdf"
+       target="_blank"
+       rel="noopener">
+       Propuesta de patrocinio
+    </a>
+
+    <a class="btn"
+       id="email"
+       href="mailto:soniaestevesalar@gmail.com?subject=Colaboraci%C3%B3n%20Marc%20Mo%C3%B1inos%202027">
+       Contactar por correo
+    </a>
+
+    <a class="btn"
+       id="instagram"
+       href="https://instagram.com/marcmoninos7"
+       target="_blank"
+       rel="noopener">
+       Instagram
+    </a>
+  </section>
+
+</main>
+
+<footer>
+  MM7 · Marc Moñinos Esteve
+</footer>
+
+<script>
+
+function render(d){
+
+  const fields = [
+    'name',
+    'subtitle',
+    'headline',
+    'intro',
+    'strengths',
+    'values',
+    'goal',
+    'news',
+    'calendar',
+    'partners'
+  ];
+
+  for(const k of fields){
+    if(d[k] !== undefined){
+      document.getElementById(k).textContent = d[k];
+    }
+  }
+
+  for(const k of ['logo','portrait']){
+    if(d[k]){
+      document.getElementById(k).src = d[k];
+    }
+  }
+
+  if(d.hero){
+    document.getElementById('hero').style.backgroundImage =
+      `linear-gradient(90deg,#090a0de8,#090a0d20),url("${encodeURI(d.hero)}")`;
+  }
+
+  document.getElementById('results').replaceChildren(
+    ...(d.results || '').split('\n').filter(Boolean).map(s => {
+      const e = document.createElement('div');
+      e.className = 'line';
+      e.textContent = s;
+      return e;
+    })
+  );
+
+  for(const k of ['gallery','videos']){
+
+    document.getElementById(k).replaceChildren(
+      ...(d[k] || []).map(s => {
+
+        const e = document.createElement(
+          k === 'videos' ? 'video' : 'img'
+        );
+
+        e.src = s;
+
+        if(k === 'videos'){
+          e.controls = true;
+          e.preload = 'none';
+          e.playsInline = true;
+        }else{
+          e.loading = 'lazy';
+          e.alt = 'Marc Moñinos Esteve';
+        }
+
+        return e;
+
+      })
+    );
+
+  }
+
+  document.getElementById('dossier').href =
+    d.dossier || './dossier.pdf';
+
+  document.getElementById('sponsor').href =
+    d.sponsor || './patrocinio.pdf';
+
+  const email = d.email || 'soniaestevesalar@gmail.com';
+
+  document.getElementById('email').href =
+    'mailto:' + email +
+    '?subject=' +
+    encodeURIComponent('Colaboración Marc Moñinos 2027');
+
+  document.getElementById('instagram').href =
+    'https://instagram.com/' +
+    (d.instagram || 'marcmoninos7');
+
+  document.getElementById('updates').hidden =
+    !(d.news || d.calendar);
+
+}
+
+fetch('content.json?v=' + Date.now(), {
+  cache: 'no-store'
+})
+.then(r => {
+  if(!r.ok){
+    throw new Error('Error al cargar content.json');
+  }
+  return r.json();
+})
+.then(render)
+.catch(error => {
+  console.error(error);
+  document.body.append(
+    'No se pudo cargar content.json.'
+  );
+});
+
+</script>
+
+</body>
+</html>}
